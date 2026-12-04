@@ -2,6 +2,43 @@
   Navigasjon mellom skjermer: forside, bli med, valg, regler og vert/seer-modus.
 */
 
+// Husk hvilket spill og hvilken visning man er i, så man kommer rett tilbake
+// hvis siden lastes på nytt (f.eks. når Safari går tom for minne ved zooming).
+const RESUME_KEY = "jeopardyResume";
+
+function rememberJoinedSession(mode, team = "") {
+  if (!currentGameCode) return;
+  sessionStorage.setItem(RESUME_KEY, JSON.stringify({ code: currentGameCode, mode, team }));
+}
+
+function forgetJoinedSession() {
+  sessionStorage.removeItem(RESUME_KEY);
+}
+
+async function resumeJoinedSession() {
+  let saved;
+  try {
+    saved = JSON.parse(sessionStorage.getItem(RESUME_KEY) || "null");
+  } catch {
+    saved = null;
+  }
+  if (!saved || !/^\d{4}$/.test(saved.code || "")) return false;
+
+  joinGameFromLanding();
+  document.getElementById("joinCodeInput").value = saved.code;
+  await joinGameWithCode();
+  if (currentGameCode !== saved.code) return false;
+
+  if (saved.mode === "overview") {
+    openGameOverview();
+  } else if (saved.mode === "buzzer" && saved.team) {
+    openRedButtonSetup();
+    document.getElementById("buzzerTeamSelect").value = saved.team;
+    showBigRedButton();
+  }
+  return true;
+}
+
 function showRules() {
   setRulesEditMode(false);
   renderRules();
@@ -152,6 +189,7 @@ function hideJoinSubPanels() {
 }
 
 function showJoinCodePanel() {
+  forgetJoinedSession();
   stopBuzzListening();
   stopBuzzerGateListening();
   if (unsubscribeLiveGame) {
@@ -177,6 +215,7 @@ function showJoinChoices() {
     unsubscribeLiveGame = null;
   }
   isLiveMode = false;
+  forgetJoinedSession();
   document.getElementById("joinPanel").classList.add("hidden");
   document.getElementById("setupPanel").classList.add("hidden");
   document.getElementById("gamePanel").classList.add("hidden");
@@ -189,6 +228,7 @@ function openGameOverview() {
   hideJoinSubPanels();
   setHostMode(false);
   startLiveUpdates(false, currentGameCode);
+  rememberJoinedSession("overview");
 }
 
 function setHostMode(isHost) {
@@ -203,6 +243,7 @@ function setHostMode(isHost) {
 }
 
 function backToLanding() {
+  forgetJoinedSession();
   stopQuestionTimer();
 
   if (unsubscribeLiveGame) {

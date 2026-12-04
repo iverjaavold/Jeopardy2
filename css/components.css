@@ -819,3 +819,14 @@
   padding: 8px 12px;
   font-size: .9rem;
 }
+
+/* Ikke la nettleseren zoome hele siden over bildene (bildeviseren har egen zoom) */
+.image-zoom-backdrop,
+.modal-backdrop.live-image-question {
+  touch-action: pan-x pan-y;
+}
+
+/* Spar minne mens bildeviseren er åpen */
+body.image-zoom-open .modal-backdrop {
+  backdrop-filter: none;
+}

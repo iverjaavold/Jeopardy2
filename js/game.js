@@ -247,11 +247,75 @@ function openImageZoom() {
   image.classList.remove("zoomed");
   image.style.width = "";
   document.getElementById("imageZoomBackdrop").style.display = "flex";
+  document.body.classList.add("image-zoom-open");
 }
 
 function closeImageZoom() {
   const backdrop = document.getElementById("imageZoomBackdrop");
   if (backdrop) backdrop.style.display = "none";
+  document.body.classList.remove("image-zoom-open");
+}
+
+// Egen knipezoom i bildeviseren, med et tak. Å la Safari zoome hele siden
+// bruker så mye minne at fanen kan krasje og laste siden på nytt.
+const IMAGE_MAX_PINCH_FACTOR = 5;
+
+function setUpImagePinchZoom() {
+  // Stopper Safaris egen sidezoom over bildene (gesture-hendelsene finnes bare i Safari).
+  document.addEventListener("gesturestart", event => {
+    if (event.target.closest?.("#imageZoomBackdrop, .modal-backdrop.live-image-question")) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+
+  const scroller = document.getElementById("imageZoomScroller");
+  const image = document.getElementById("imageZoomImage");
+  let pinch = null;
+
+  const distance = touches =>
+    Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+
+  scroller.addEventListener("touchstart", event => {
+    if (event.touches.length !== 2) return;
+    const rect = image.getBoundingClientRect();
+    if (!image.classList.contains("zoomed")) image.dataset.fitWidth = rect.width;
+    const midX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
+    const midY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
+    pinch = {
+      startDistance: distance(event.touches),
+      startWidth: rect.width,
+      focusX: (midX - rect.left) / rect.width,
+      focusY: (midY - rect.top) / rect.height,
+      midX,
+      midY
+    };
+  }, { passive: true });
+
+  scroller.addEventListener("touchmove", event => {
+    if (!pinch || event.touches.length !== 2) return;
+    event.preventDefault();
+
+    const fitWidth = Number(image.dataset.fitWidth) || pinch.startWidth;
+    const wanted = pinch.startWidth * distance(event.touches) / pinch.startDistance;
+    const width = Math.min(Math.max(wanted, fitWidth), fitWidth * IMAGE_MAX_PINCH_FACTOR);
+
+    if (width <= fitWidth * 1.02) {
+      image.classList.remove("zoomed");
+      image.style.width = "";
+      return;
+    }
+
+    image.classList.add("zoomed");
+    image.style.width = `${width}px`;
+
+    const box = scroller.getBoundingClientRect();
+    scroller.scrollLeft = pinch.focusX * image.offsetWidth - (pinch.midX - box.left);
+    scroller.scrollTop = pinch.focusY * image.offsetHeight - (pinch.midY - box.top);
+  }, { passive: false });
+
+  scroller.addEventListener("touchend", event => {
+    if (event.touches.length < 2) pinch = null;
+  });
 }
 
 function toggleImageZoom(event) {
