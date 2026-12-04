@@ -5,6 +5,7 @@
 const CLOCK_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 
 document.addEventListener("DOMContentLoaded", function() {
+  applyLanguage();
   renderQuestionSetPicker();
   renderRules();
 

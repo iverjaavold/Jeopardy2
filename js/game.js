@@ -198,7 +198,7 @@ async function openQuestion(categoryIndex, clueIndex) {
   };
 
   document.getElementById("modalCategory").textContent =
-    `${currentQuestion.category} - ${currentQuestion.value} poeng`;
+    t("{category} - {value} poeng", { category: currentQuestion.category, value: currentQuestion.value });
 
   document.getElementById("modalQuestion").textContent = currentQuestion.question;
   showQuestionImage(currentQuestion.image);
@@ -354,11 +354,11 @@ function startQuestionTimer() {
     timerElement.classList.toggle("time-up", gate.state === "open");
 
     if (gate.state === "thinking") {
-      timerElement.textContent = `Tid igjen: ${gate.secondsLeft} sek`;
+      timerElement.textContent = t("Tid igjen: {s} sek", { s: gate.secondsLeft });
     } else if (gate.state === "answering") {
-      timerElement.textContent = `${gate.lastPress.team} har ordet: ${gate.secondsLeft} sek`;
+      timerElement.textContent = t("{team} har ordet: {s} sek", { team: gate.lastPress.team, s: gate.secondsLeft });
     } else if (gate.state === "open") {
-      timerElement.textContent = "Den røde knappen er åpen!";
+      timerElement.textContent = t("Den røde knappen er åpen!");
     }
   };
 

@@ -85,24 +85,24 @@ async function submitHostPassword() {
   const password = input.value;
 
   if (!password) {
-    error.textContent = "Skriv inn passordet.";
+    error.textContent = t("Skriv inn passordet.");
     input.focus();
     return;
   }
 
-  error.textContent = "Sjekker …";
+  error.textContent = t("Sjekker …");
 
   let isCorrect;
   try {
     isCorrect = await backendCheckHostPassword(password);
   } catch (requestError) {
     console.error(requestError);
-    error.textContent = "Fikk ikke kontakt med serveren. Prøv igjen.";
+    error.textContent = t("Fikk ikke kontakt med serveren. Prøv igjen.");
     return;
   }
 
   if (!isCorrect) {
-    error.textContent = "Feil passord.";
+    error.textContent = t("Feil passord.");
     input.select();
     return;
   }
@@ -152,7 +152,7 @@ async function joinGameWithCode() {
   error.textContent = "";
 
   if (!/^\d{4}$/.test(code)) {
-    error.textContent = "Skriv inn en gyldig firesifret kode.";
+    error.textContent = t("Skriv inn en gyldig firesifret kode.");
     input.focus();
     return;
   }
@@ -161,13 +161,13 @@ async function joinGameWithCode() {
     const exists = await backendGameExists(code);
 
     if (!exists) {
-      error.textContent = "Fant ikke et aktivt spill med denne koden.";
+      error.textContent = t("Fant ikke et aktivt spill med denne koden.");
       return;
     }
 
     joinedGameState = await backendLoadGameState(code);
     if (!joinedGameState || !Array.isArray(joinedGameState.teams)) {
-      error.textContent = "Spillet har ingen lag ennå.";
+      error.textContent = t("Spillet har ingen lag ennå.");
       return;
     }
 
@@ -177,7 +177,7 @@ async function joinGameWithCode() {
     showJoinChoices();
   } catch (connectionError) {
     console.error(connectionError);
-    error.textContent = "Kunne ikke koble til spillet. Prøv igjen.";
+    error.textContent = t("Kunne ikke koble til spillet. Prøv igjen.");
   }
 }
 

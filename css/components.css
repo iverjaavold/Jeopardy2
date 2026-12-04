@@ -830,3 +830,9 @@
 body.image-zoom-open .modal-backdrop {
   backdrop-filter: none;
 }
+
+/* Språkknapp rett over «Tilbake» på valgskjermen */
+.language-toggle {
+  display: block;
+  margin: 0 auto 12px;
+}

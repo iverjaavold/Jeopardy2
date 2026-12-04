@@ -76,7 +76,7 @@ function renderSpecial() {
 
   backdrop.dataset.special = activeSpecial;
   document.getElementById("specialIcon").textContent = special.icon;
-  document.getElementById("specialTitle").textContent = special.title;
+  document.getElementById("specialTitle").textContent = t(special.title);
   document.getElementById("specialRace").classList.toggle("hidden", activeSpecial !== "forstemann");
   document.getElementById("specialCloseButton").classList.toggle("hidden", !isHostView());
   renderRaceResults();
@@ -90,8 +90,8 @@ function renderRaceResults() {
 
   const presses = getQuestionBuzzes();
   status.textContent = presses.length
-    ? "Rekkefølge:"
-    : "Den røde knappen er åpen – trykk!";
+    ? t("Rekkefølge:")
+    : t("Den røde knappen er åpen – trykk!");
 
   list.innerHTML = "";
   presses.forEach((press, index) => {
@@ -102,7 +102,7 @@ function renderRaceResults() {
     team.textContent = `${index + 1}. ${press.team}`;
 
     const time = document.createElement("span");
-    time.textContent = `+${(Math.max(0, press.pressedAt - buzzerUnlockAt) / 1000).toLocaleString("no-NO", {
+    time.textContent = `+${(Math.max(0, press.pressedAt - buzzerUnlockAt) / 1000).toLocaleString(numberLocale(), {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     })} s`;
