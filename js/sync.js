@@ -192,7 +192,11 @@ function syncLiveQuestion(activeQuestion) {
 
   cancelScoreAction();
   setHostMode(false);
-  if (backdrop) backdrop.style.display = "flex";
+  if (backdrop) {
+    // Spilloversikt: bildet skal dekke nesten hele skjermen.
+    backdrop.classList.toggle("live-image-question", !!currentQuestion.image);
+    backdrop.style.display = "flex";
+  }
   renderQuestionBuzzResult(latestBuzzes);
   startQuestionTimer();
 }

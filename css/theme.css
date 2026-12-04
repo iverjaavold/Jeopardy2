@@ -24,10 +24,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* Mørk bakgrunn helt til toppen, slik at statuslinjen på mobil ikke blir hvit */
+  background-color: #080b20;
 }
 
 body {
   min-height: 100vh;
+  background-color: #080b20;
   overflow-x: hidden;
   font-family: Inter, ui-rounded, "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
   background:

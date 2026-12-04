@@ -210,7 +210,9 @@ async function openQuestion(categoryIndex, clueIndex) {
   renderTeamDropdown();
   cancelScoreAction();
 
-  document.getElementById("modalBackdrop").style.display = "flex";
+  const backdrop = document.getElementById("modalBackdrop");
+  backdrop.classList.remove("live-image-question");
+  backdrop.style.display = "flex";
 
   activeQuestionId = currentQuestion.id;
   buzzerUnlockAt = serverNow() + 60000;
