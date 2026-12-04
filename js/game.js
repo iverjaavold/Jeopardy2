@@ -135,7 +135,7 @@ function renderBoard() {
   QUESTIONS.forEach(category => {
     const div = document.createElement("div");
     div.className = "category";
-    div.textContent = category.category;
+    div.textContent = localized(category.category, category.categoryEn);
     categoryRow.appendChild(div);
   });
 
@@ -192,20 +192,17 @@ async function openQuestion(categoryIndex, clueIndex) {
     value: clue.value,
     question: clue.question,
     answer: clue.answer,
+    categoryEn: category.categoryEn || "",
+    questionEn: clue.questionEn || "",
+    answerEn: clue.answerEn || "",
     image: clue.image || "",
     scoreChanges: [],                    // for «Angre»
     previousTeamIndex: currentTeamIndex
   };
 
-  document.getElementById("modalCategory").textContent =
-    t("{category} - {value} poeng", { category: currentQuestion.category, value: currentQuestion.value });
-
-  document.getElementById("modalQuestion").textContent = currentQuestion.question;
+  renderQuestionTexts();
   showQuestionImage(currentQuestion.image);
-
-  const answerBox = document.getElementById("modalAnswer");
-  answerBox.style.display = "none";
-  answerBox.textContent = `Svar: ${currentQuestion.answer}`;
+  document.getElementById("modalAnswer").style.display = "none";
 
   renderTeamDropdown();
   cancelScoreAction();
@@ -221,6 +218,21 @@ async function openQuestion(categoryIndex, clueIndex) {
   startQuestionTimer();
   await saveGame(false);
   await resetBuzzers(false);
+}
+
+// Kategori, spørsmål og svar på valgt språk (kalles også når språket byttes).
+function renderQuestionTexts() {
+  if (!currentQuestion) return;
+  const category = localized(currentQuestion.category, currentQuestion.categoryEn);
+
+  document.getElementById("modalCategory").textContent = currentQuestion.value !== ""
+    ? t("{category} - {value} poeng", { category, value: currentQuestion.value })
+    : category;
+  document.getElementById("modalQuestion").textContent =
+    currentQuestion.question ? localized(currentQuestion.question, currentQuestion.questionEn) : "";
+  document.getElementById("modalAnswer").textContent = currentQuestion.answer
+    ? t("Svar: {answer}", { answer: localized(currentQuestion.answer, currentQuestion.answerEn) })
+    : "";
 }
 
 function showQuestionImage(src) {

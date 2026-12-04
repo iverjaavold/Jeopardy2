@@ -202,7 +202,17 @@ function renderQuestionEditor() {
     removeCategoryButton.textContent = "🗑 Fjern kategori";
     removeCategoryButton.onclick = () => removeEditorCategory(categoryIndex);
 
-    header.append(number, categoryInput, removeCategoryButton);
+    const categoryEnInput = document.createElement("input");
+    categoryEnInput.type = "text";
+    categoryEnInput.className = "editor-category-en";
+    categoryEnInput.value = category.categoryEn || "";
+    categoryEnInput.placeholder = "Kategori på engelsk (valgfritt)";
+    categoryEnInput.setAttribute("aria-label", `Kategori ${categoryIndex + 1} på engelsk`);
+    categoryEnInput.addEventListener("input", event => {
+      editorDraftQuestions[categoryIndex].categoryEn = event.target.value;
+    });
+
+    header.append(number, categoryInput, removeCategoryButton, categoryEnInput);
     card.appendChild(header);
 
     const clues = document.createElement("div");
@@ -235,6 +245,27 @@ function renderQuestionEditor() {
         editorDraftQuestions[categoryIndex].clues[clueIndex].answer = event.target.value;
       });
 
+      const questionEnInput = document.createElement("textarea");
+      questionEnInput.value = clue.questionEn || "";
+      questionEnInput.placeholder = "Valgfritt – vises når spillerne velger engelsk";
+      questionEnInput.addEventListener("input", event => {
+        editorDraftQuestions[categoryIndex].clues[clueIndex].questionEn = event.target.value;
+      });
+
+      const answerEnInput = document.createElement("textarea");
+      answerEnInput.value = clue.answerEn || "";
+      answerEnInput.placeholder = "Valgfritt";
+      answerEnInput.addEventListener("input", event => {
+        editorDraftQuestions[categoryIndex].clues[clueIndex].answerEn = event.target.value;
+      });
+
+      const englishFields = document.createElement("div");
+      englishFields.className = "editor-english-fields";
+      englishFields.append(
+        createEditorField("🇬🇧 Spørsmål på engelsk", questionEnInput),
+        createEditorField("🇬🇧 Svar på engelsk", answerEnInput)
+      );
+
       const removeClueButton = document.createElement("button");
       removeClueButton.className = "editor-icon-button";
       removeClueButton.type = "button";
@@ -248,6 +279,7 @@ function renderQuestionEditor() {
         createEditorField(`Spørsmål ${clueIndex + 1}`, questionInput),
         createEditorField("Riktig svar", answerInput),
         removeClueButton,
+        englishFields,
         createImageField(categoryIndex, clueIndex, clue)
       );
       clues.appendChild(row);
@@ -340,6 +372,8 @@ async function saveQuestionChanges() {
   for (let categoryIndex = 0; categoryIndex < editorDraftQuestions.length; categoryIndex += 1) {
     const category = editorDraftQuestions[categoryIndex];
     category.category = String(category.category || "").trim();
+    category.categoryEn = String(category.categoryEn || "").trim();
+    if (!category.categoryEn) delete category.categoryEn;
 
     if (!category.category) {
       status.textContent = `Kategori ${categoryIndex + 1} mangler navn.`;
@@ -355,6 +389,10 @@ async function saveQuestionChanges() {
       const clue = category.clues[clueIndex];
       clue.question = String(clue.question || "").trim();
       clue.answer = String(clue.answer || "").trim();
+      clue.questionEn = String(clue.questionEn || "").trim();
+      clue.answerEn = String(clue.answerEn || "").trim();
+      if (!clue.questionEn) delete clue.questionEn;
+      if (!clue.answerEn) delete clue.answerEn;
       clue.value = Number(clue.value);
 
       if (!Number.isFinite(clue.value) || clue.value <= 0) {
