@@ -69,6 +69,7 @@ function showBigRedButton() {
     "Venter på at spillverten åpner et spørsmål.";
   startBuzzListening(false);
   startBuzzerGateListening();
+  rememberJoinedSession("buzzer", selectedBuzzerTeam);
 }
 
 async function pressBuzzer() {

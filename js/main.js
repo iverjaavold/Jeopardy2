@@ -16,7 +16,11 @@ document.addEventListener("DOMContentLoaded", function() {
     joinGameFromLanding();
     document.getElementById("joinCodeInput").value = kode;
     joinGameWithCode();
+  } else {
+    resumeJoinedSession();
   }
+
+  setUpImagePinchZoom();
 
   // Hold klokka i takt med serveren, også etter at en telefon har vært i dvale.
   syncServerClock();
