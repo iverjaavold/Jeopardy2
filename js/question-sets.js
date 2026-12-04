@@ -10,6 +10,9 @@ const SET_FILE_FORMAT = "kontor-jeopardy-sett";
 
 let questionSets = [];
 let activeSetId = "";
+// Settet spørsmålene på brettet (QUESTIONS) kommer fra. null = ukjent, f.eks. et spill
+// som er laget i en annen nettleser eller som man bare ser på.
+let boardSetId = null;
 
 function createSetId() {
   return `set-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -68,8 +71,25 @@ function loadQuestionSets() {
   activeSetId = questionSets.some(set => set.id === savedActiveId)
     ? savedActiveId
     : questionSets[questionSets.length - 1].id;
-  QUESTIONS = cloneQuestions(getActiveQuestionSet().questions);
+  useActiveQuestionSet();
   persistQuestionSets();
+}
+
+// Legger settet som er valgt i listen på brettet.
+function useActiveQuestionSet() {
+  const active = getActiveQuestionSet();
+  QUESTIONS = cloneQuestions(active.questions);
+  boardSetId = active.id;
+}
+
+// Et lagret spill lastes inn: velg settet det ble laget med, hvis det finnes her.
+function markBoardFromSet(setId) {
+  boardSetId = setId && getQuestionSet(setId) ? setId : null;
+  if (boardSetId) {
+    activeSetId = boardSetId;
+    persistQuestionSets();
+    renderQuestionSetPicker();
+  }
 }
 
 function getActiveQuestionSet() {
@@ -83,7 +103,7 @@ function getQuestionSet(id) {
 function selectQuestionSet(id) {
   if (!getQuestionSet(id)) return;
   activeSetId = id;
-  QUESTIONS = cloneQuestions(getActiveQuestionSet().questions);
+  useActiveQuestionSet();
   persistQuestionSets();
   renderQuestionSetPicker();
 }
@@ -107,6 +127,7 @@ function storeQuestionSet(id, name, questions) {
   }
 
   QUESTIONS = cloneQuestions(questions);
+  boardSetId = setId;
   renderQuestionSetPicker();
   return setId;
 }
