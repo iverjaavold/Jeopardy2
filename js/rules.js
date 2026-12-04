@@ -65,7 +65,7 @@ function renderRules() {
   list.innerHTML = "";
   if (rules.length === 0) {
     const empty = document.createElement("li");
-    empty.textContent = "Ingen regler er lagt inn.";
+    empty.textContent = t("Ingen regler er lagt inn.");
     list.appendChild(empty);
     return;
   }
@@ -74,10 +74,10 @@ function renderRules() {
     const item = document.createElement("li");
     if (rule.title) {
       const title = document.createElement("strong");
-      title.textContent = `${rule.title}:`;
+      title.textContent = `${t(rule.title)}:`;
       item.append(title, " ");
     }
-    item.append(rule.text);
+    item.append(t(rule.text));
     list.appendChild(item);
   });
 }

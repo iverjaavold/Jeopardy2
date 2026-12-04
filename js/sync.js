@@ -149,7 +149,7 @@ function startLiveUpdates(showConfirmation = true, code = currentGameCode) {
   unsubscribeLiveGame = backendListenToGameState(code, function (state) {
     if (!state) {
       document.getElementById("joinError").textContent =
-        "Spillet finnes ikke lenger eller er avsluttet.";
+        t("Spillet finnes ikke lenger eller er avsluttet.");
       return;
     }
 
@@ -174,7 +174,7 @@ function syncLiveQuestion(activeQuestion) {
 
   currentQuestion = {
     id: activeQuestion.id,
-    category: activeQuestion.category || "Spørsmål",
+    category: activeQuestion.category || t("Spørsmål"),
     value: activeQuestion.value || "",
     question: activeQuestion.question || "",
     answer: "",
@@ -182,7 +182,9 @@ function syncLiveQuestion(activeQuestion) {
   };
 
   document.getElementById("modalCategory").textContent =
-    `${currentQuestion.category}${currentQuestion.value !== "" ? ` - ${currentQuestion.value} poeng` : ""}`;
+    currentQuestion.value !== ""
+      ? t("{category} - {value} poeng", { category: currentQuestion.category, value: currentQuestion.value })
+      : currentQuestion.category;
   document.getElementById("modalQuestion").textContent = currentQuestion.question;
   showQuestionImage(currentQuestion.image);
 

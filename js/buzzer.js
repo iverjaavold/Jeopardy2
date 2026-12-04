@@ -33,7 +33,11 @@ function getBuzzerGate() {
 
 function openRedButtonSetup() {
   const select = document.getElementById("buzzerTeamSelect");
-  select.innerHTML = '<option value="">Velg lag...</option>';
+  select.innerHTML = "";
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = t("Velg lag...");
+  select.appendChild(placeholder);
 
   const availableTeams = joinedGameState?.teams || teams || [];
   availableTeams.forEach(team => {
@@ -54,19 +58,19 @@ function showBigRedButton() {
   selectedBuzzerTeam = select.value;
 
   if (!selectedBuzzerTeam) {
-    error.textContent = "Velg hvilket lag du er med på.";
+    error.textContent = t("Velg hvilket lag du er med på.");
     return;
   }
 
   error.textContent = "";
   document.getElementById("buzzerSetupPanel").classList.add("hidden");
   document.getElementById("buzzerPanel").classList.remove("hidden");
-  document.getElementById("buzzerTeamHeading").textContent = `Lag: ${selectedBuzzerTeam}`;
+  document.getElementById("buzzerTeamHeading").textContent = t("Lag: {team}", { team: selectedBuzzerTeam });
   document.getElementById("buzzerGameCode").textContent = currentGameCode || "----";
   isSendingBuzz = false;
   document.getElementById("bigRedButton").disabled = true;
   document.getElementById("buzzerStatus").textContent =
-    "Venter på at spillverten åpner et spørsmål.";
+    t("Venter på at spillverten åpner et spørsmål.");
   startBuzzListening(false);
   startBuzzerGateListening();
   rememberJoinedSession("buzzer", selectedBuzzerTeam);
@@ -89,7 +93,7 @@ async function pressBuzzer() {
 
   isSendingBuzz = true;
   button.disabled = true;
-  status.textContent = "Sender …";
+  status.textContent = t("Sender …");
 
   try {
     await backendSendBuzz(currentGameCode, {
@@ -103,12 +107,12 @@ async function pressBuzzer() {
     isSendingBuzz = false;
     if (error.status === 409) {
       updateBuzzerAvailability();
-      if (gate.state !== "race") status.textContent = "For sent – et annet lag rakk å trykke først.";
+      if (gate.state !== "race") status.textContent = t("For sent – et annet lag rakk å trykke først.");
       return;
     }
     console.error(error);
     button.disabled = false;
-    status.textContent = "Kunne ikke sende. Trykk på nytt.";
+    status.textContent = t("Kunne ikke sende. Trykk på nytt.");
   }
 }
 
@@ -170,7 +174,7 @@ function startBuzzerGateListening() {
   } catch (error) {
     console.error(error);
     const status = document.getElementById("buzzerStatus");
-    if (status) status.textContent = "Kunne ikke hente spørsmålsstatus.";
+    if (status) status.textContent = t("Kunne ikke hente spørsmålsstatus.");
   }
 }
 
@@ -194,25 +198,25 @@ function updateBuzzerAvailability() {
 
   if (gate.state === "waiting") {
     button.disabled = true;
-    button.textContent = "VENT";
-    status.textContent = "Venter på at spillverten åpner et spørsmål.";
+    button.textContent = t("VENT");
+    status.textContent = t("Venter på at spillverten åpner et spørsmål.");
     return;
   }
 
   if (gate.state === "race") {
     const place = gate.presses.findIndex(press => press.team === selectedBuzzerTeam) + 1;
     button.disabled = place > 0;
-    button.textContent = place > 0 ? `#${place}` : "TRYKK!";
+    button.textContent = place > 0 ? `#${place}` : t("TRYKK!");
     status.textContent = place > 0
-      ? `Førstemann! Laget ditt ble nummer ${place}.`
-      : "Førstemann! Trykk så fort du kan!";
+      ? t("Førstemann! Laget ditt ble nummer {n}.", { n: place })
+      : t("Førstemann! Trykk så fort du kan!");
     return;
   }
 
   if (gate.state === "thinking") {
     button.disabled = true;
     button.textContent = gate.secondsLeft;
-    status.textContent = `Knappen er låst – åpner om ${gate.secondsLeft} sekunder.`;
+    status.textContent = t("Knappen er låst – åpner om {s} sekunder.", { s: gate.secondsLeft });
     return;
   }
 
@@ -220,16 +224,16 @@ function updateBuzzerAvailability() {
     button.disabled = true;
     button.textContent = gate.secondsLeft;
     status.textContent = gate.lastPress.clientId === buzzerClientId
-      ? `Registrert! Dere har ordet. Knappen åpner igjen om ${gate.secondsLeft} sek.`
-      : `${gate.lastPress.team} trykket – knappen åpner igjen om ${gate.secondsLeft} sek.`;
+      ? t("Registrert! Dere har ordet. Knappen åpner igjen om {s} sek.", { s: gate.secondsLeft })
+      : t("{team} trykket – knappen åpner igjen om {s} sek.", { team: gate.lastPress.team, s: gate.secondsLeft });
     return;
   }
 
   button.disabled = false;
-  button.textContent = "TRYKK!";
+  button.textContent = t("TRYKK!");
   status.textContent = gate.presses.length
-    ? "Knappen er åpen igjen – trykk nå!"
-    : "Knappen er åpen – trykk nå!";
+    ? t("Knappen er åpen igjen – trykk nå!")
+    : t("Knappen er åpen – trykk nå!");
 }
 
 function updateHostBuzzerGateStatus() {
@@ -272,20 +276,20 @@ function renderQuestionBuzzResult() {
   panel.classList.remove("open", "winner");
 
   if (gate.state === "waiting" || gate.state === "race") {
-    panel.textContent = "Resultatet vises her når den røde knappen åpner.";
+    panel.textContent = t("Resultatet vises her når den røde knappen åpner.");
     return;
   }
 
   if (gate.state === "thinking") {
-    panel.textContent = "Den røde knappen er fortsatt låst.";
+    panel.textContent = t("Den røde knappen er fortsatt låst.");
     return;
   }
 
   if (gate.state === "open") {
     panel.classList.add("open");
     panel.textContent = gate.presses.length
-      ? "Knappen er åpen igjen – venter på neste trykk …"
-      : "Knappen er åpen – venter på første trykk …";
+      ? t("Knappen er åpen igjen – venter på neste trykk …")
+      : t("Knappen er åpen – venter på første trykk …");
     return;
   }
 
@@ -294,7 +298,7 @@ function renderQuestionBuzzResult() {
   const openedAt = previousPress
     ? Math.max(buzzerUnlockAt, previousPress.pressedAt + BUZZ_LOCK_MS)
     : buzzerUnlockAt;
-  const elapsedSeconds = (Math.max(0, gate.lastPress.pressedAt - openedAt) / 1000).toLocaleString("no-NO", {
+  const elapsedSeconds = (Math.max(0, gate.lastPress.pressedAt - openedAt) / 1000).toLocaleString(numberLocale(), {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
@@ -303,11 +307,11 @@ function renderQuestionBuzzResult() {
   panel.replaceChildren();
 
   const winner = document.createElement("strong");
-  winner.textContent = `🏆 ${gate.lastPress.team} trykket${previousPress ? "" : " først"}!`;
+  winner.textContent = t(previousPress ? "🏆 {team} trykket!" : "🏆 {team} trykket først!", { team: gate.lastPress.team });
 
   const details = document.createElement("span");
   details.textContent =
-    `${elapsedSeconds} sekunder etter at knappen åpnet · åpner igjen om ${gate.secondsLeft} sek`;
+    t("{t} sekunder etter at knappen åpnet · åpner igjen om {s} sek", { t: elapsedSeconds, s: gate.secondsLeft });
 
   panel.append(winner, details);
 }
