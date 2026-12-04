@@ -39,6 +39,7 @@ async function startGame() {
     return;
   }
 
+  useActiveQuestionSet(); // alltid settet som er valgt i listen
   usedQuestions = new Set();
   questionHistory = [];
   currentTeamIndex = 0;

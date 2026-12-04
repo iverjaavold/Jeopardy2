@@ -30,7 +30,7 @@ function restoreImagesFromSet(setId) {
 function getGameState() {
   return {
     gameCode: currentGameCode,
-    setId: activeSetId,
+    setId: boardSetId || "",
     teams: teams,
     questions: questionsWithoutImages(QUESTIONS),
     usedQuestions: Array.from(usedQuestions),
@@ -63,6 +63,7 @@ function applyGameState(state) {
   if (Array.isArray(state.questions) && state.questions.length > 0) {
     QUESTIONS = cloneQuestions(state.questions);
     restoreImagesFromSet(state.setId);
+    markBoardFromSet(state.setId);
   }
   usedQuestions = new Set(state.usedQuestions || []);
   questionHistory = Array.isArray(state.questionHistory) ? state.questionHistory : [];
@@ -205,6 +206,7 @@ function applyGameStateLive(state) {
   teams = state.teams || [];
   if (Array.isArray(state.questions) && state.questions.length > 0) {
     QUESTIONS = cloneQuestions(state.questions);
+    boardSetId = null;
   }
   usedQuestions = new Set(state.usedQuestions || []);
   currentTeamIndex = state.currentTeamIndex || 0;

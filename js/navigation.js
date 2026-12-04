@@ -120,6 +120,7 @@ function openHostSetup() {
   isLiveMode = false;
   currentGameCode = "";
   joinedGameState = null;
+  useActiveQuestionSet(); // ikke ta med brettet fra et spill man har sett på
   stopBuzzListening();
   updateGameCodeDisplay();
   setHostMode(true);

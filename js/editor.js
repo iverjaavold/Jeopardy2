@@ -9,7 +9,7 @@ function createBlankClues() {
   return [100, 200, 300, 400, 500].map(value => ({ value, question: "", answer: "" }));
 }
 
-// isNewSet = true lager et nytt, tomt sett. Ellers redigeres settet som er valgt.
+// isNewSet = true lager et nytt, tomt sett. Ellers redigeres settet som ligger på brettet.
 function openQuestionEditor(isNewSet = false) {
   if (currentQuestion) {
     alert("Lukk det aktive spørsmålet før du endrer spørsmålene.");
@@ -17,15 +17,23 @@ function openQuestionEditor(isNewSet = false) {
   }
 
   const nameInput = document.getElementById("questionSetNameInput");
+  const boardSet = boardSetId ? getQuestionSet(boardSetId) : null;
 
   if (isNewSet) {
     editorSetId = null;
     editorDraftQuestions = [{ category: "Kategori 1", clues: createBlankClues() }];
     nameInput.value = "";
+  } else if (boardSet) {
+    editorSetId = boardSet.id;
+    editorDraftQuestions = cloneQuestions(boardSet.questions);
+    nameInput.value = boardSet.name;
   } else {
-    editorSetId = activeSetId;
+    // Brettet kommer fra et spill uten lokalt sett: lagres som et nytt sett,
+    // så det aldri overskriver et annet sett.
+    isNewSet = true;
+    editorSetId = null;
     editorDraftQuestions = cloneQuestions(QUESTIONS);
-    nameInput.value = getActiveQuestionSet().name;
+    nameInput.value = "";
   }
 
   document.getElementById("questionEditorTitle").textContent =
