@@ -7,6 +7,7 @@
 function questionsWithoutImages(questions) {
   return questions.map(category => ({
     category: category.category,
+    ...(category.categoryEn ? { categoryEn: category.categoryEn } : {}),
     clues: category.clues.map(({ image, ...clue }) => clue)
   }));
 }
@@ -39,8 +40,10 @@ function getGameState() {
     activeQuestion: currentQuestion ? {
       id: currentQuestion.id,
       category: currentQuestion.category,
+      categoryEn: currentQuestion.categoryEn || "",
       value: currentQuestion.value,
       question: currentQuestion.question,
+      questionEn: currentQuestion.questionEn || "",
       image: currentQuestion.image || ""
     } : null,
     buzzerUnlockAt: buzzerUnlockAt,
@@ -177,20 +180,15 @@ function syncLiveQuestion(activeQuestion) {
     category: activeQuestion.category || t("Spørsmål"),
     value: activeQuestion.value || "",
     question: activeQuestion.question || "",
+    categoryEn: activeQuestion.categoryEn || "",
+    questionEn: activeQuestion.questionEn || "",
     answer: "",
     image: activeQuestion.image || ""
   };
 
-  document.getElementById("modalCategory").textContent =
-    currentQuestion.value !== ""
-      ? t("{category} - {value} poeng", { category: currentQuestion.category, value: currentQuestion.value })
-      : currentQuestion.category;
-  document.getElementById("modalQuestion").textContent = currentQuestion.question;
+  renderQuestionTexts();
   showQuestionImage(currentQuestion.image);
-
-  const answerBox = document.getElementById("modalAnswer");
-  answerBox.style.display = "none";
-  answerBox.textContent = "";
+  document.getElementById("modalAnswer").style.display = "none";
 
   cancelScoreAction();
   setHostMode(false);

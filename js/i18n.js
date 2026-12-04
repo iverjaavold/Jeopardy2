@@ -71,6 +71,7 @@ const ENGLISH = {
   // Spørsmål
   "{category} - {value} poeng": "{category} - {value} points",
   "Spørsmål": "Question",
+  "Svar: {answer}": "Answer: {answer}",
   "Bilde til spørsmålet": "Image for the question",
   "🔍 Trykk på bildet for å forstørre": "🔍 Tap the image to enlarge",
   "Tid igjen: 60 sek": "Time left: 60 sec",
@@ -153,7 +154,58 @@ const ENGLISH = {
     "Employees of the Bravida group must drink three sips if the majority votes yes in an extraordinary vote",
   "Dysleksi-regelen": "The dyslexia rule",
   "Dersom en spiller påpeker skrivefeil i spillet, skal spilleren irettesettes av laget sitt og drikke tre slurker.":
-    "If a player points out a typo in the game, the player shall be reprimanded by their team and drink three sips."
+    "If a player points out a typo in the game, the player shall be reprimanded by their team and drink three sips.",
+
+  // Standardsettet med spørsmål (egne sett kan få engelsk tekst i redigeringen)
+  "Geografi": "Geography",
+  "Hva er hovedstaden i Canada?": "What is the capital of Canada?",
+  "Hva er hovedstaden i Brasil?": "What is the capital of Brazil?",
+  "Brasília": "Brasília",
+  "Hvilken hovedstad ligger lengst vest i Europa etter Reykjavik?":
+    "Which capital is the westernmost in Europe after Reykjavik?",
+  "Lisboa": "Lisbon",
+  "Knytt Finland til Scotland, mist antall land": "Connect Finland to Scotland, fewest number of countries",
+  "Sverige - Danmark - Tyskland - Frankrike - England": "Sweden - Denmark - Germany - France - England",
+  "Hvis du flyr rett sør fra Oslo, hvilket land kommer du til sist før Antarktis?":
+    "If you fly straight south from Oslo, which country do you reach last before Antarctica?",
+  "Sport": "Sports",
+  "Hvilken sport spiller man i Wimbledon?": "Which sport is played at Wimbledon?",
+  "Hvor mange ringer er det i OL-logoen?": "How many rings are there in the Olympic logo?",
+  "Hvilken bokser var kjent som “The Greatest”?": "Which boxer was known as “The Greatest”?",
+  "I hvilken idrett konkurrerer man i øvelsene støt og rykk?":
+    "In which sport do athletes compete in the clean and jerk and the snatch?",
+  "Vektløfting": "Weightlifting",
+  "Sorter fra færrest til flest spillere på banen: fotball, håndball, hockey, basketball":
+    "Sort from fewest to most players on the field: football, handball, ice hockey, basketball",
+  "Basketball, hockey, håndball, fotball": "Basketball, ice hockey, handball, football",
+  "Kontor": "Office",
+  "Hva heter Microsofts samarbeidsverktøy for chat og møter?":
+    "What is the name of Microsoft's collaboration tool for chat and meetings?",
+  "Hva står KPI for?": "What does KPI stand for?",
+  "Hva heter selskapet Michael Scott jobber i?": "What is the name of the company Michael Scott works for?",
+  "Hva står CC for i mail-sammenheng?": "What does CC stand for in emails?",
+  "Hva står PDF for?": "What does PDF stand for?",
+  "Blandet": "Mixed",
+  "Hva kalles frosset vann?": "What is frozen water called?",
+  "Is": "Ice",
+  "Hvilken planet er nærmest solen?": "Which planet is closest to the sun?",
+  "Merkur": "Mercury",
+  "Hva er Norges nasjonalfugl?": "What is Norway's national bird?",
+  "Fossekall": "The white-throated dipper",
+  "Hvem regisserte filmen Titanic fra 1997?": "Who directed the 1997 film Titanic?",
+  "Hvilket år kom den første iPhone?": "In which year did the first iPhone come out?",
+  "Gåter": "Riddles",
+  "Hva blir våtere og våtere jo mer det tørker?": "What gets wetter and wetter the more it dries?",
+  "Et håndkle": "A towel",
+  "Hva blir større jo mer du tar bort?": "What gets bigger the more you take away?",
+  "Et hull": "A hole",
+  "Hva har nøkler, men ingen låser?": "What has keys but no locks?",
+  "Et piano": "A piano",
+  "Hva har byer, veier og elver, men ingen mennesker, biler eller båter?":
+    "What has cities, roads and rivers, but no people, cars or boats?",
+  "Et kart": "A map",
+  "Hva har flere hjerter, men ingen andre organer?": "What has several hearts but no other organs?",
+  "En kortstokk": "A deck of cards"
 };
 
 const NORWEGIAN_BY_ENGLISH = new Map(Object.entries(ENGLISH).map(([no, en]) => [en, no]));
@@ -163,6 +215,13 @@ let currentLanguage = localStorage.getItem(LANGUAGE_KEY) === "en" ? "en" : "no";
 function t(norwegian, values = {}) {
   const template = currentLanguage === "en" && ENGLISH[norwegian] ? ENGLISH[norwegian] : norwegian;
   return template.replace(/\{(\w+)\}/g, (match, name) => (name in values ? values[name] : match));
+}
+
+// Tekst spillverten har skrevet: egen engelsk tekst hvis den finnes, ellers ordlisten
+// (dekker standardsettet), ellers den norske teksten.
+function localized(norwegian, english) {
+  if (currentLanguage !== "en") return norwegian;
+  return (english && english.trim()) || t(norwegian);
 }
 
 // Tallformat for desimaler (komma på norsk, punktum på engelsk).
@@ -182,7 +241,8 @@ function applyLanguage() {
   document.documentElement.lang = currentLanguage === "en" ? "en" : "no";
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: node => (node.parentElement?.closest("script, style")
+    // Innhold fra spillverten (lagnavn, brett, spørsmål, regler) håndteres av koden som lager det.
+    acceptNode: node => (node.parentElement?.closest("script, style, [data-no-translate]")
       ? NodeFilter.FILTER_REJECT
       : NodeFilter.FILTER_ACCEPT)
   });
@@ -211,4 +271,8 @@ function toggleLanguage() {
   localStorage.setItem(LANGUAGE_KEY, currentLanguage);
   applyLanguage();
   renderRules();
+
+  const gamePanel = document.getElementById("gamePanel");
+  if (gamePanel && !gamePanel.classList.contains("hidden")) renderBoard();
+  if (currentQuestion) renderQuestionTexts();
 }

@@ -98,7 +98,7 @@
       <h2>Den røde knappen</h2>
       <p>Velg hvilket lag du er med på.</p>
       <div class="join-form">
-        <select id="buzzerTeamSelect" aria-label="Velg laget ditt">
+        <select id="buzzerTeamSelect" data-no-translate aria-label="Velg laget ditt">
           <option value="">Velg lag...</option>
         </select>
         <button class="btn-red" style="width: 100%;" onclick="showBigRedButton()">Fortsett</button>
@@ -108,7 +108,7 @@
     </section>
 
     <section id="buzzerPanel" class="panel join-status hidden">
-      <h2 id="buzzerTeamHeading">Klar?</h2>
+      <h2 id="buzzerTeamHeading" data-no-translate>Klar?</h2>
       <p>Knappen låses opp når spørsmålets 60 sekunder har gått. Etter hvert trykk er den låst for alle i 20 sekunder.</p>
       <p class="buzzer-game-code">Spillkode: <strong id="buzzerGameCode">----</strong></p>
       <button id="bigRedButton" class="big-red-button" onclick="pressBuzzer()">TRYKK!</button>
@@ -169,7 +169,7 @@
       </div>
 
       <div class="teams">
-        <div id="scoreBoard" class="score-board-items"></div>
+        <div id="scoreBoard" class="score-board-items" data-no-translate></div>
         <section id="hostBuzzerPanel" class="buzzer-host-panel host-only">
           <div class="buzzer-panel-header">
             <h2>🔴 Hvem trykket først?</h2>
@@ -179,11 +179,11 @@
             Venter på at et spørsmål åpnes.
           </div>
           <p id="noBuzzesMessage">Ingen har trykket ennå.</p>
-          <ol id="hostBuzzList" class="buzz-list"></ol>
+          <ol id="hostBuzzList" class="buzz-list" data-no-translate></ol>
         </section>
       </div>
 
-      <div id="jeopardyBoard" class="board"></div>
+      <div id="jeopardyBoard" class="board" data-no-translate></div>
     </section>
   </main>
 
@@ -208,7 +208,7 @@
           Et spørsmål kan ha et bilde, enten lastet opp eller som lenke. Opplastede bilder krympes automatisk og lagres i denne nettleseren.
         </div>
         <p id="questionEditorStatus" class="editor-status" aria-live="polite"></p>
-        <div id="questionEditorCategories"></div>
+        <div id="questionEditorCategories" data-no-translate></div>
       </div>
 
       <div class="question-editor-footer">
@@ -283,7 +283,7 @@
 
       <!-- Reglene fylles inn av js/rules.js -->
       <div id="rulesView">
-        <ul id="rulesList"></ul>
+        <ul id="rulesList" data-no-translate></ul>
         <div class="rules-actions host-only">
           <button class="btn-secondary" onclick="openRulesEditor()">✏️ Endre regler</button>
         </div>
@@ -324,7 +324,7 @@
       <h2 id="specialTitle" class="special-title"></h2>
       <div id="specialRace" class="special-race hidden">
         <p id="specialRaceStatus" class="special-race-status"></p>
-        <ol id="specialRaceList" class="special-race-list"></ol>
+        <ol id="specialRaceList" class="special-race-list" data-no-translate></ol>
       </div>
       <button id="specialCloseButton" class="btn-secondary" onclick="endSpecial()">Lukk</button>
     </div>
@@ -332,14 +332,14 @@
 
   <div id="modalBackdrop" class="modal-backdrop">
     <div class="modal">
-      <h2 id="modalCategory"></h2>
-      <div id="modalQuestion" class="question-text"></div>
+      <h2 id="modalCategory" data-no-translate></h2>
+      <div id="modalQuestion" class="question-text" data-no-translate></div>
       <img id="modalImage" class="question-image hidden" alt="Bilde til spørsmålet" onclick="openImageZoom()" />
       <p id="modalImageHint" class="question-image-hint hidden">🔍 Trykk på bildet for å forstørre</p>
 
       <div id="questionTimer" class="question-timer" aria-live="polite">Tid igjen: 60 sek</div>
 
-      <div id="questionBuzzResult" class="question-buzz-result" aria-live="polite">
+      <div id="questionBuzzResult" data-no-translate class="question-buzz-result" aria-live="polite">
         Resultatet vises her når den røde knappen åpner.
       </div>
 
@@ -349,7 +349,7 @@
 
       <button class="btn-primary host-only" onclick="showAnswer()">Vis svar</button>
 
-      <div id="modalAnswer" class="answer-box host-only"></div>
+      <div id="modalAnswer" class="answer-box host-only" data-no-translate></div>
 
       <div id="answerButtons" class="modal-actions host-only">
         <button class="btn-green" onclick="markCorrect()">Riktig svar</button>
