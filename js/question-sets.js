@@ -8,6 +8,12 @@ const ACTIVE_SET_KEY = "kontorJeopardyActiveSetV1";
 const LEGACY_QUESTIONS_KEY = "kontorJeopardyCustomQuestionsV1";
 const SET_FILE_FORMAT = "kontor-jeopardy-sett";
 
+// Sett som følger med appen. De hentes første gang man lager spill på en enhet
+// (spillerne trenger dem ikke) og kan redigeres, men ikke slettes.
+const BUILT_IN_SETS = [
+  { id: "builtin-kristine-bday", file: "assets/sets/kristine-bday.json" }
+];
+
 let questionSets = [];
 let activeSetId = "";
 // Settet spørsmålene på brettet (QUESTIONS) kommer fra. null = ukjent, f.eks. et spill
@@ -92,6 +98,36 @@ function markBoardFromSet(setId) {
   }
 }
 
+function isBuiltInSet(id) {
+  return BUILT_IN_SETS.some(builtIn => builtIn.id === id);
+}
+
+async function ensureBuiltInSets() {
+  const missing = BUILT_IN_SETS.filter(builtIn => !getQuestionSet(builtIn.id));
+  if (missing.length === 0) return;
+
+  for (const builtIn of missing) {
+    try {
+      const response = await fetch(builtIn.file);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!isValidQuestionList(data.questions) || getQuestionSet(builtIn.id)) continue;
+
+      const name = String(data.name || "").trim() || "Innebygd sett";
+      // En eldre lokal kopi med samme navn beholdes, men får et annet navn.
+      questionSets.forEach(set => {
+        if (set.name === name) set.name = `${name} (gammel)`;
+      });
+      questionSets.push({ id: builtIn.id, name, questions: data.questions });
+    } catch (error) {
+      console.warn(`Kunne ikke hente ${builtIn.file}.`, error);
+    }
+  }
+
+  persistQuestionSets(); // får det ikke plass, hentes settet på nytt neste gang
+  renderQuestionSetPicker();
+}
+
 function getActiveQuestionSet() {
   return questionSets.find(set => set.id === activeSetId) || questionSets[0];
 }
@@ -166,6 +202,10 @@ function renderQuestionSetPicker() {
 function deleteQuestionSet() {
   const active = getActiveQuestionSet();
 
+  if (isBuiltInSet(active.id)) {
+    alert(`«${active.name}» følger med appen og kan ikke slettes.`);
+    return;
+  }
   if (questionSets.length <= 1) {
     alert("Du må ha minst ett spørsmålssett.");
     return;

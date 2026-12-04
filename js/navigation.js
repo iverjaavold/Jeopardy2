@@ -129,6 +129,7 @@ function openHostSetup() {
   hideJoinSubPanels();
   document.getElementById("gamePanel").classList.add("hidden");
   document.getElementById("setupPanel").classList.remove("hidden");
+  ensureBuiltInSets();
 }
 
 function joinGameFromLanding() {
