@@ -10,8 +10,10 @@ const SET_FILE_FORMAT = "kontor-jeopardy-sett";
 
 // Sett som følger med appen. De hentes første gang man lager spill på en enhet
 // (spillerne trenger dem ikke) og kan redigeres, men ikke slettes.
+// Når en fil endres: øk revision og legg hashQuestions() av den gamle versjonen i oldHashes,
+// så enheter som allerede har settet får den nye versjonen.
 const BUILT_IN_SETS = [
-  { id: "builtin-kristine-bday", file: "assets/sets/kristine-bday.json" }
+  { id: "builtin-kristine-bday", file: "assets/sets/kristine-bday.json", revision: 2, oldHashes: [2693108884] }
 ];
 
 let questionSets = [];
@@ -102,23 +104,45 @@ function isBuiltInSet(id) {
   return BUILT_IN_SETS.some(builtIn => builtIn.id === id);
 }
 
-async function ensureBuiltInSets() {
-  const missing = BUILT_IN_SETS.filter(builtIn => !getQuestionSet(builtIn.id));
-  if (missing.length === 0) return;
+function hashQuestions(questions) {
+  const text = JSON.stringify(questions);
+  let hash = 5381;
+  for (let i = 0; i < text.length; i++) hash = (Math.imul(hash, 33) ^ text.charCodeAt(i)) >>> 0;
+  return hash;
+}
 
-  for (const builtIn of missing) {
+function needsBuiltInSet(builtIn) {
+  const stored = getQuestionSet(builtIn.id);
+  return !stored || (stored.revision || 1) < builtIn.revision;
+}
+
+async function ensureBuiltInSets() {
+  const outdated = BUILT_IN_SETS.filter(needsBuiltInSet);
+  if (outdated.length === 0) return;
+
+  for (const builtIn of outdated) {
     try {
-      const response = await fetch(builtIn.file);
+      const response = await fetch(builtIn.file, { cache: "no-cache" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      if (!isValidQuestionList(data.questions) || getQuestionSet(builtIn.id)) continue;
+      if (!isValidQuestionList(data.questions) || !needsBuiltInSet(builtIn)) continue;
 
       const name = String(data.name || "").trim() || "Innebygd sett";
+      const stored = getQuestionSet(builtIn.id);
+      if (stored) {
+        // Egne endringer beholdes som et eget sett; en urørt gammel versjon byttes ut.
+        if (builtIn.oldHashes.includes(hashQuestions(stored.questions))) {
+          questionSets = questionSets.filter(set => set !== stored);
+        } else {
+          stored.id = createSetId();
+          delete stored.revision;
+        }
+      }
       // En eldre lokal kopi med samme navn beholdes, men får et annet navn.
       questionSets.forEach(set => {
         if (set.name === name) set.name = `${name} (gammel)`;
       });
-      questionSets.push({ id: builtIn.id, name, questions: data.questions });
+      questionSets.push({ id: builtIn.id, name, questions: data.questions, revision: builtIn.revision });
     } catch (error) {
       console.warn(`Kunne ikke hente ${builtIn.file}.`, error);
     }
@@ -150,6 +174,8 @@ function storeQuestionSet(id, name, questions) {
   const previousActiveId = activeSetId;
   const setId = id || createSetId();
   const updatedSet = { id: setId, name, questions: cloneQuestions(questions) };
+  const previousRevision = getQuestionSet(setId)?.revision;
+  if (previousRevision) updatedSet.revision = previousRevision;
 
   questionSets = getQuestionSet(setId)
     ? questionSets.map(set => (set.id === setId ? updatedSet : set))
