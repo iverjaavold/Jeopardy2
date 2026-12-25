@@ -22,7 +22,7 @@ const DEFAULT_RULES = [
   { title: "Ha det gøy", text: "Konkurrer hardt, men vær grei med de andre spillerne." },
   { title: "Ikke si i mot", text: "Dersom du sier imot spillederen, kan du bli trukket poeng, helt opp til 300 minuspoeng." },
   { title: "MØ!-bonus", text: "Hvis du roper «MØ!» av full hals, får du 200 ekstra poeng." },
-  { title: "Isak-regelen", text: "Dersom Isak gjør det vanskelig for spillmesteren mens reglene forklares, vil laget hans bli holdt ansvarlig. De vil kunne få minuspoeng, måtte stå over neste oppgave og/eller chugge en liter øl, fordelt innad i laget." },
+  { title: "Linken-regelen", text: "Dersom Linken krangler på spørsmål eller er vanskelig, kan laget hennes bli trukket poeng." },
   { title: "Bravida reglen", text: "Ansatte i Bravida-konsernet må drikke tre slurker dersom flertallet stemmer ja under en ekstraordinær avstemning" },
   { title: "Dysleksi-regelen", text: "Dersom en spiller påpeker skrivefeil i spillet, skal spilleren irettesettes av laget sitt og drikke tre slurker." }
 ];
