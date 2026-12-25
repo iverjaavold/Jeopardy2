@@ -23,7 +23,7 @@ const DEFAULT_RULES = [
   { title: "Ikke si i mot", text: "Dersom du sier imot spillederen, kan du bli trukket poeng, helt opp til 300 minuspoeng." },
   { title: "MØ!-bonus", text: "Hvis du roper «MØ!» av full hals, får du 200 ekstra poeng." },
   { title: "Linken-regelen", text: "Dersom Linken krangler på spørsmål eller er vanskelig, kan laget hennes bli trukket poeng." },
-  { title: "Bravida reglen", text: "Ansatte i Bravida-konsernet må drikke tre slurker dersom flertallet stemmer ja under en ekstraordinær avstemning" },
+  { title: "Amerikaner-regelen", text: "Amerikanere må drikke tre slurker dersom flertallet stemmer ja under en ekstraordinær avstemning." },
   { title: "Dysleksi-regelen", text: "Dersom en spiller påpeker skrivefeil i spillet, skal spilleren irettesettes av laget sitt og drikke tre slurker." }
 ];
 

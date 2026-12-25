@@ -149,9 +149,9 @@ const ENGLISH = {
   "Linken-regelen": "The Linken rule",
   "Dersom Linken krangler på spørsmål eller er vanskelig, kan laget hennes bli trukket poeng.":
     "If Linken argues about questions or is being difficult, her team can lose points.",
-  "Bravida reglen": "The Bravida rule",
-  "Ansatte i Bravida-konsernet må drikke tre slurker dersom flertallet stemmer ja under en ekstraordinær avstemning":
-    "Employees of the Bravida group must drink three sips if the majority votes yes in an extraordinary vote",
+  "Amerikaner-regelen": "The American rule",
+  "Amerikanere må drikke tre slurker dersom flertallet stemmer ja under en ekstraordinær avstemning.":
+    "Americans must drink three sips if the majority votes yes in an extraordinary vote.",
   "Dysleksi-regelen": "The dyslexia rule",
   "Dersom en spiller påpeker skrivefeil i spillet, skal spilleren irettesettes av laget sitt og drikke tre slurker.":
     "If a player points out a typo in the game, the player shall be reprimanded by their team and drink three sips.",
