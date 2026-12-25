@@ -138,28 +138,28 @@
       "clues": [
         {
           "value": 100,
-          "question": "Chugg en 0,5. finn deres beste",
-          "answer": "En chad"
+          "question": "Koble sammen Norge og Nord-Korea gjennom færrest mulig land. Hvilke land må du gjennom?",
+          "answer": "Bare Russland (grenser til begge)"
         },
         {
           "value": 200,
-          "question": "Beerpong Duell",
-          "answer": "Vær kul"
+          "question": "Hvilken by i Norge har flest innbyggere etter Oslo?",
+          "answer": "Bergen"
         },
         {
           "value": 300,
-          "question": "Gjett hvor mange som reiser seg. 3 lag",
-          "answer": "Synsk"
+          "question": "Hvilket land er det eneste i verden med et flagg som ikke er firkantet?",
+          "answer": "Nepal"
         },
         {
           "value": 400,
-          "question": "Hold en tale for de to nydelige bursdagsbarna",
-          "answer": "Fine ord"
+          "question": "Hva står CC for i mailsammenheng?",
+          "answer": "Carbon copy (blåkopi/gjenpart)"
         },
         {
           "value": 500,
-          "question": "hvorfor?",
-          "answer": "En kortstokk"
+          "question": "Hva er det eneste pattedyret som virkelig kan fly?",
+          "answer": "Flaggermus"
         }
       ]
     }
