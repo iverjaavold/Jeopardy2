@@ -13,7 +13,7 @@ const SET_FILE_FORMAT = "kontor-jeopardy-sett";
 // Når en fil endres: øk revision og legg hashQuestions() av den gamle versjonen i oldHashes,
 // så enheter som allerede har settet får den nye versjonen.
 const BUILT_IN_SETS = [
-  { id: "builtin-kristine-bday", file: "assets/sets/kristine-bday.json", revision: 3, oldHashes: [2693108884, 1281807961] }
+  { id: "builtin-kristine-bday", file: "assets/sets/kristine-bday.json", revision: 4, oldHashes: [2693108884, 1281807961, 3796290026] }
 ];
 
 let questionSets = [];
