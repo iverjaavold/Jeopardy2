@@ -146,12 +146,12 @@ const ENGLISH = {
   "MØ!-bonus": "MØ! bonus",
   "Hvis du roper «MØ!» av full hals, får du 200 ekstra poeng.":
     "If you shout “MØ!” at the top of your lungs, you get 200 extra points.",
-  "Isak-regelen": "The Isak rule",
-  "Dersom Isak gjør det vanskelig for spillmesteren mens reglene forklares, vil laget hans bli holdt ansvarlig. De vil kunne få minuspoeng, måtte stå over neste oppgave og/eller chugge en liter øl, fordelt innad i laget.":
-    "If Isak makes things difficult for the game master while the rules are being explained, his team will be held responsible. They may get minus points, have to sit out the next task and/or chug a litre of beer, shared within the team.",
-  "Bravida reglen": "The Bravida rule",
-  "Ansatte i Bravida-konsernet må drikke tre slurker dersom flertallet stemmer ja under en ekstraordinær avstemning":
-    "Employees of the Bravida group must drink three sips if the majority votes yes in an extraordinary vote",
+  "Linken-regelen": "The Linken rule",
+  "Dersom Linken krangler på spørsmål eller er vanskelig, kan laget hennes bli trukket poeng.":
+    "If Linken argues about questions or is being difficult, her team can lose points.",
+  "Amerikaner-regelen": "The American rule",
+  "Amerikanere må drikke tre slurker dersom flertallet stemmer ja under en ekstraordinær avstemning.":
+    "Americans must drink three sips if the majority votes yes in an extraordinary vote.",
   "Dysleksi-regelen": "The dyslexia rule",
   "Dersom en spiller påpeker skrivefeil i spillet, skal spilleren irettesettes av laget sitt og drikke tre slurker.":
     "If a player points out a typo in the game, the player shall be reprimanded by their team and drink three sips.",
